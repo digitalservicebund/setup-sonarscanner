@@ -11,9 +11,11 @@ runs:
   using: "composite"
   steps:
     - name: Install SonarScanner
+      env:
+        SONAR_SCANNER_VERSION: ${{ inputs.version }}
       shell: bash
       run: |
         set -eu
-        curl -LO https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-${{ inputs.version }}-linux.zip
-        unzip sonar-scanner-cli-${{ inputs.version }}-linux.zip
-        echo $GITHUB_WORKSPACE/sonar-scanner-${{ inputs.version }}-linux/bin >> $GITHUB_PATH
+        curl -LO https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-$SONAR_SCANNER_VERSION-linux.zip
+        unzip sonar-scanner-cli-$SONAR_SCANNER_VERSION-linux.zip
+        echo $GITHUB_WORKSPACE/sonar-scanner-$SONAR_SCANNER_VERSION-linux/bin >> $GITHUB_PATH
